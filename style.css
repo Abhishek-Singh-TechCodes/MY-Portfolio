@@ -129,8 +129,11 @@ button { font: inherit; }
 .project-number { color: #7dd3fc; font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .8px; }
 .project-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
 .project-card > p { flex: 1; color: var(--muted); font-size: .9rem; line-height: 1.75; }
-.tech-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.tech-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; margin-bottom: 18px; }
 .tech-stack span { padding: 4px 9px; border: 1px solid rgba(56, 189, 248, .2); border-radius: 6px; background: rgba(56, 189, 248, .07); color: #7dd3fc; font-size: .74rem; }
+.project-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--blue); font-size: .86rem; font-weight: 600; }
+.project-link span { transition: transform .2s ease; }
+.project-link:hover span { transform: translate(3px, -3px); }
 
 /* Contact & Footer */
 .contact-section { padding-top: 56px; }
