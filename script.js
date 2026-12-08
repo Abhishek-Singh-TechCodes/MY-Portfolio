@@ -1,11 +1,10 @@
-// Portfolio interactions: current year, mobile menu, scroll reveal, typing effect.
 document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Mobile navigation
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.getElementById("nav-links");
+  const navItems = document.querySelectorAll(".nav-link");
 
   function closeMenu() {
     if (!menuToggle || !navLinks) return;
@@ -20,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
       navLinks.classList.toggle("open", !isOpen);
     });
 
-    navLinks.querySelectorAll("a").forEach((link) => {
+    navItems.forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
 
@@ -29,7 +28,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Reveal sections and animate skill bars as they enter the viewport.
+  // Highlight active nav link as sections scroll into view
+  const sections = document.querySelectorAll("main section[id]");
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute("id");
+        navItems.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+        });
+      });
+    }, { rootMargin: "-40% 0px -50% 0px" });
+
+    sections.forEach((section) => navObserver.observe(section));
+  }
+
+  // Reveal sections smoothly on scroll
   const revealElements = document.querySelectorAll(".reveal");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -37,22 +52,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible", "in-view");
+          entry.target.classList.add("visible");
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     revealElements.forEach((element) => revealObserver.observe(element));
   } else {
-    revealElements.forEach((element) => element.classList.add("visible", "in-view"));
+    revealElements.forEach((element) => element.classList.add("visible"));
   }
 
-  // Typing animation
+  // Typing animation for hero roles
   const typedText = document.getElementById("typed-text");
   if (!typedText) return;
 
-  const roles = ["Java Developer", "Software Developer", "Problem Solver"];
+  const roles = ["Java Developer", "Software Developer", "MCA Student"];
   if (reduceMotion) {
     typedText.textContent = roles[0];
     return;
@@ -82,11 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
       delay = 280;
     } else if (!deleting && charIndex === roles[roleIndex].length) {
       deleting = true;
-      delay = 1250;
+      delay = 1400;
     }
 
     window.setTimeout(typeEffect, delay);
   }
 
-  window.setTimeout(typeEffect, 1250);
+  window.setTimeout(typeEffect, 1400);
 });
